@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🌿 LeafWing Countdown to Sunday 🌿</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #1e4d2b, #0b2e1a);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      color: #e8ffe8;
+      overflow: hidden;
+    }
+
+    .vines {
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          120deg,
+          rgba(80, 200, 120, 0.07) 0px,
+          rgba(80, 200, 120, 0.07) 2px,
+          transparent 2px,
+          transparent 60px
+        );
+      pointer-events: none;
+    }
+
+    .clock {
+      background: rgba(15, 60, 35, 0.85);
+      border: 2px solid #4caf50;
+      padding: 35px 45px;
+      border-radius: 25px;
+      box-shadow:
+        0 0 25px rgba(76, 175, 80, 0.6),
+        inset 0 0 20px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2.4em;
+      color: #b7ffb7;
+      text-shadow: 0 0 12px rgba(120, 255, 120, 0.8);
+    }
+
+    .subtitle {
+      font-size: 1em;
+      margin-bottom: 18px;
+      opacity: 0.85;
+    }
+
+    #countdown {
+      font-size: 2.1em;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(100, 255, 150, 0.9);
+    }
+
+    .leaf {
+      position: absolute;
+      top: -50px;
+      font-size: 24px;
+      opacity: 0.6;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="vines"></div>
+
+  <div class="clock">
+    <h1>🌿 Countdown to Sunday 🌿</h1>
+    <div class="subtitle">LeafWing Approved</div>
+    <div id="countdown">Loading...</div>
+  </div>
+
+  <script>
+    function getNextSunday() {
+      const now = new Date();
+      const nextSunday = new Date(now);
+      const daysUntilSunday = (7 - now.getDay()) % 7;
+      nextSunday.setDate(now.getDate() + daysUntilSunday);
+      nextSunday.setHours(0, 0, 0, 0);
+      return nextSunday;
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const sunday = getNextSunday();
+      let diff = sunday - now;
+
+      if (diff < 0) {
+        diff += 7 * 24 * 60 * 60 * 1000;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("countdown").textContent =
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Falling leaves
+    function createLeaf() {
+      const leaf = document.createElement("div");
+      leaf.className = "leaf";
+      leaf.textContent = "🍃";
+      leaf.style.left = Math.random() * 100 + "vw";
+      leaf.style.animationDuration = (6 + Math.random() * 6) + "s";
+      document.body.appendChild(leaf);
+
+      setTimeout(() => leaf.remove(), 12000);
+    }
+
+    setInterval(createLeaf, 800);
+  </script>
+</body>
+</html>
